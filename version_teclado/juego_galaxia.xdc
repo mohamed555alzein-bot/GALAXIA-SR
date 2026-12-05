@@ -1,0 +1,147 @@
+## GALAXIA - Basys 3
+## Mando: joystick (via ESP32) + buzzer en el Pmod JA. No se usan los botones de la placa.
+
+## Configuracion del banco
+set_property CFGBVS VCCO [current_design]
+set_property CONFIG_VOLTAGE 3.3 [current_design]
+
+## Reloj 100 MHz
+set_property PACKAGE_PIN W5 [get_ports clk]
+    set_property IOSTANDARD LVCMOS33 [get_ports clk]
+    create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]
+
+## Mando - Pmod JA (PULLDOWN: con el mando desenchufado no se mueve nada)
+## JA1  ESP32 GPIO16
+set_property PACKAGE_PIN J1 [get_ports {joyU}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {joyU}]
+    set_property PULLDOWN true [get_ports {joyU}]
+## JA2  ESP32 GPIO17
+set_property PACKAGE_PIN L2 [get_ports {joyD}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {joyD}]
+    set_property PULLDOWN true [get_ports {joyD}]
+## JA3  ESP32 GPIO25
+set_property PACKAGE_PIN J2 [get_ports {joyL}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {joyL}]
+    set_property PULLDOWN true [get_ports {joyL}]
+## JA4  ESP32 GPIO26
+set_property PACKAGE_PIN G2 [get_ports {joyR}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {joyR}]
+    set_property PULLDOWN true [get_ports {joyR}]
+## JA7  ESP32 GPIO21 (boton)
+set_property PACKAGE_PIN H1 [get_ports {joyB}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {joyB}]
+    set_property PULLDOWN true [get_ports {joyB}]
+## JA8  buzzer pasivo
+set_property PACKAGE_PIN K2 [get_ports {buzzer}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {buzzer}]
+
+## sw0: silencio (opcional)
+set_property PACKAGE_PIN V17 [get_ports {sw0}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {sw0}]
+
+## LEDs
+set_property PACKAGE_PIN U16 [get_ports {led[0]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[0]}]
+set_property PACKAGE_PIN E19 [get_ports {led[1]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[1]}]
+set_property PACKAGE_PIN U19 [get_ports {led[2]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[2]}]
+set_property PACKAGE_PIN V19 [get_ports {led[3]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[3]}]
+set_property PACKAGE_PIN W18 [get_ports {led[4]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[4]}]
+set_property PACKAGE_PIN U15 [get_ports {led[5]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[5]}]
+set_property PACKAGE_PIN U14 [get_ports {led[6]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[6]}]
+set_property PACKAGE_PIN V14 [get_ports {led[7]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[7]}]
+set_property PACKAGE_PIN V13 [get_ports {led[8]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[8]}]
+set_property PACKAGE_PIN V3 [get_ports {led[9]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[9]}]
+set_property PACKAGE_PIN W3 [get_ports {led[10]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[10]}]
+set_property PACKAGE_PIN U3 [get_ports {led[11]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[11]}]
+set_property PACKAGE_PIN P3 [get_ports {led[12]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[12]}]
+set_property PACKAGE_PIN N3 [get_ports {led[13]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[13]}]
+set_property PACKAGE_PIN P1 [get_ports {led[14]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[14]}]
+set_property PACKAGE_PIN L1 [get_ports {led[15]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {led[15]}]
+
+## Display 7 segmentos
+set_property PACKAGE_PIN W7 [get_ports {seg[0]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {seg[0]}]
+set_property PACKAGE_PIN W6 [get_ports {seg[1]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {seg[1]}]
+set_property PACKAGE_PIN U8 [get_ports {seg[2]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {seg[2]}]
+set_property PACKAGE_PIN V8 [get_ports {seg[3]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {seg[3]}]
+set_property PACKAGE_PIN U5 [get_ports {seg[4]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {seg[4]}]
+set_property PACKAGE_PIN V5 [get_ports {seg[5]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {seg[5]}]
+set_property PACKAGE_PIN U7 [get_ports {seg[6]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {seg[6]}]
+set_property PACKAGE_PIN V7 [get_ports {dp}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {dp}]
+set_property PACKAGE_PIN U2 [get_ports {an[0]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {an[0]}]
+set_property PACKAGE_PIN U4 [get_ports {an[1]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {an[1]}]
+set_property PACKAGE_PIN V4 [get_ports {an[2]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {an[2]}]
+set_property PACKAGE_PIN W4 [get_ports {an[3]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {an[3]}]
+
+## VGA
+set_property PACKAGE_PIN G19 [get_ports {vgaRed[0]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaRed[0]}]
+set_property PACKAGE_PIN H19 [get_ports {vgaRed[1]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaRed[1]}]
+set_property PACKAGE_PIN J19 [get_ports {vgaRed[2]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaRed[2]}]
+set_property PACKAGE_PIN N19 [get_ports {vgaRed[3]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaRed[3]}]
+set_property PACKAGE_PIN J17 [get_ports {vgaGreen[0]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaGreen[0]}]
+set_property PACKAGE_PIN H17 [get_ports {vgaGreen[1]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaGreen[1]}]
+set_property PACKAGE_PIN G17 [get_ports {vgaGreen[2]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaGreen[2]}]
+set_property PACKAGE_PIN D17 [get_ports {vgaGreen[3]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaGreen[3]}]
+set_property PACKAGE_PIN N18 [get_ports {vgaBlue[0]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaBlue[0]}]
+set_property PACKAGE_PIN L18 [get_ports {vgaBlue[1]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaBlue[1]}]
+set_property PACKAGE_PIN K18 [get_ports {vgaBlue[2]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaBlue[2]}]
+set_property PACKAGE_PIN J18 [get_ports {vgaBlue[3]}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {vgaBlue[3]}]
+set_property PACKAGE_PIN P19 [get_ports {Hsync}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {Hsync}]
+set_property PACKAGE_PIN R19 [get_ports {Vsync}]
+    set_property IOSTANDARD LVCMOS33 [get_ports {Vsync}]
+
+## Teclado USB (el PIC24 lo entrega como PS/2) - necesita pull-up interno
+set_property PACKAGE_PIN C17 [get_ports ps2_clk]
+    set_property IOSTANDARD LVCMOS33 [get_ports ps2_clk]
+    set_property PULLUP true [get_ports ps2_clk]
+set_property PACKAGE_PIN B17 [get_ports ps2_dat]
+    set_property IOSTANDARD LVCMOS33 [get_ports ps2_dat]
+    set_property PULLUP true [get_ports ps2_dat]
+
+## Switch SW1: modo demostracion (subido = el juego se juega solo en bucle)
+set_property PACKAGE_PIN V16 [get_ports sw1]
+    set_property IOSTANDARD LVCMOS33 [get_ports sw1]
+
+## Configuracion para grabar el juego en la memoria flash (Quad-SPI)
+set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
+set_property BITSTREAM.CONFIG.SPI_BUSWIDTH 4 [current_design]
+set_property CONFIG_MODE SPIx4 [current_design]
